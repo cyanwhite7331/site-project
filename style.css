@@ -1,14 +1,240 @@
-<head>
-    <meta charset="UTF-8">
-    <title>Мой сайт</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    background-color: black;
-    color: red;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
 }
 
-h1 {
-    color: darkblue;
+h1, h2, h3, .burger, .desktop-menu a, .mobile-menu a {
+    font-family: 'Rubik Mono One', sans-serif;
+    font-weight: normal;
 }
 
+a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #aaaaaa;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+.burger {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 101;
+}
+
+.burger span {
+    display: block;
+    width: 35px;
+    height: 3px;
+    background-color: #ffffff;
+    transition: 0.3s;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 250px;
+    height: 100vh;
+    background-color: #111111;
+    padding-top: 100px;
+    transition: right 0.4s ease;
+    z-index: 100;
+}
+
+.mobile-menu ul {
+    list-style: none;
+    text-align: center;
+}
+
+.mobile-menu li {
+    margin: 25px 0;
+}
+
+.mobile-menu a {
+    font-size: 18px;
+}
+
+#menu-toggle:checked ~ .mobile-menu {
+    right: 0;
+}
+
+#menu-toggle:checked ~ .burger span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+#menu-toggle:checked ~ .burger span:nth-child(2) {
+    opacity: 0;
+}
+
+#menu-toggle:checked ~ .burger span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+#hero {
+    height: 100vh;
+    background-image: url('images/back.jpg'); 
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid #ffffff;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 64px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.twitch-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #9146FF;
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 18px;
+}
+
+.twitch-btn:hover {
+    background-color: #7a35d6;
+    color: #ffffff;
+}
+
+.desktop-menu {
+    position: absolute;
+    bottom: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 60px;
+    z-index: 2;
+}
+
+.desktop-menu a {
+    font-size: 24px;
+}
+
+section {
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 40px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 2px solid #333;
+}
+
+.section-header h2 {
+    font-size: 36px;
+    letter-spacing: 2px;
+}
+
+#about .section-header {
+    background-image: url('images/about.jpg');
+}
+
+#achievements .section-header {
+    background-image: url('images/achiv.jpg');
+}
+
+#links .section-header {
+    background-image: url('images/links.jpg');
+}
+
+#reviews .section-header {
+    background-image: url('images/reviews.jpg');
+}
+
+.section-content p {
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: #dddddd;
+}
+
+.achievements-list, .links-list {
+    list-style: none;
+    font-size: 18px;
+}
+
+.achievements-list li, .links-list li {
+    margin-bottom: 15px;
+    padding: 15px;
+    background-color: #111111;
+    border-left: 4px solid #ffffff;
+}
+
+.reviews-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.review-card {
+    background-color: #111111;
+    padding: 30px;
+    border: 1px solid #333;
+}
+
+.review-card h3 {
+    margin-bottom: 15px;
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.review-card p {
+    font-size: 16px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #000000;
+    border-top: 2px solid #ffffff;
+}
+
+footer p {
+    font-family: 'Rubik Mono One', sans-serif;
+    font-size: 18px;
+}
